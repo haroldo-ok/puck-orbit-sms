@@ -1,0 +1,31 @@
+symbols puckorbit.noi
+run 60
+tap 1
+run 30
+tap 1
+waituntil play_sub == 1 200 w1
+echo puck parked in far-left corner, player idle
+poke puck_x -950
+poke puck_z 1980
+poke puck_vx 0
+poke puck_vz 0
+waituntil puck_z < 1024 600 s16
+echo puck parked in far-right corner
+poke puck_x 950
+poke puck_z 1980
+poke puck_vx 0
+poke puck_vz 0
+waituntil puck_z < 1024 600 s16
+echo puck against far wall centre-ish
+poke puck_x 400
+poke puck_z 1985
+poke puck_vx 0
+poke puck_vz 0
+waituntil puck_z < 1024 600 s16
+echo puck against side wall in opponent half
+poke puck_x -955
+poke puck_z 1500
+poke puck_vx 0
+poke puck_vz 0
+waituntil puck_z < 1024 600 s16
+print pinned w1

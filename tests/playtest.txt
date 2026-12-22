@@ -1,0 +1,73 @@
+symbols puckorbit.noi
+echo [1] boot to title
+run 120
+expectvdp display 1
+expect game_state == 0 w1
+expectcolors 6
+screenshot shots/00_title.ppm
+echo [2] select 3-D glasses option, toggle on then back off
+tap down
+run 4
+expect menu_sel == 1 w1
+tap right
+run 4
+expect glasses_mode == 1 w1
+tap right
+run 4
+expect glasses_mode == 2 w1
+tap right
+run 4
+expect glasses_mode == 0 w1
+tap up
+run 4
+echo [3] start -> VS screen
+tap 1
+run 30
+expect game_state == 1 w1
+expect opp_idx == 0 w1
+expectcolors 6
+screenshot shots/01_vs.ppm
+tap 1
+run 40
+expect game_state == 2 w1
+screenshot shots/02_serve.ppm
+echo [4] play: move mallet, puck goes live
+waituntil play_sub == 1 200 w1
+hold up+right
+run 15
+hold none
+expect pl_z > 260 s16
+screenshot shots/03_play.ppm
+echo [5] forced player goal
+poke puck_x 0
+poke puck_z 2000
+poke puck_vx 0
+poke puck_vz 40
+waituntil score_p == 1 60 w1
+expect play_sub == 2 w1
+run 10
+screenshot shots/04_goal.ppm
+waituntil play_sub == 1 300 w1
+echo [6] forced opponent goal
+poke puck_x 0
+poke puck_z 60
+poke puck_vx 0
+poke puck_vz -40
+waituntil score_o == 1 60 w1
+waituntil play_sub == 1 300 w1
+echo [7] AI defends: shoot straight at its goal from mid-table several times
+run 600
+print score_p w1
+print score_o w1
+print hits w1
+echo [8] win the match -> VS for match 2
+poke score_p 6
+waituntil play_sub == 1 300 w1
+poke puck_x 0
+poke puck_z 2000
+poke puck_vx 0
+poke puck_vz 40
+waituntil play_sub == 3 60 w1
+waituntil game_state == 1 400 w1
+expect opp_idx == 1 w1
+screenshot shots/05_vs2.ppm

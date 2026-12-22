@@ -1,0 +1,31 @@
+symbols puckorbit.noi
+echo [3D] enable glasses and start
+run 60
+tap down
+run 4
+tap right
+run 4
+expect glasses_mode == 1 w1
+tap up
+run 4
+tap 1
+run 30
+tap 1
+waituntil play_sub == 1 200 w1
+echo shutter alternates each frame (0xFFF8 mirrors to RAM 0xDFF8)
+print 0xDFF8 w1
+print eye_left w1
+run 1
+print 0xDFF8 w1
+print eye_left w1
+run 1
+print 0xDFF8 w1
+echo line interrupts walk all bands
+print band_scroll w1
+expect lineint_on == 1 w1
+screenshot shots/10_3d_a.ppm
+run 1
+screenshot shots/11_3d_b.ppm
+run 300
+expectvdp display 1
+print hits w1
